@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visit Bangladesh — Official Tourism Portal of Bangladesh</title>
+<meta name="description" content="Discover Bangladesh — six seasons, 700 rivers, one unforgettable delta. Official national tourism landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --green:#0b4d3a;          /* deep bengal green */
+  --green-dark:#063326;
+  --red:#e5333f;            /* flag vermilion */
+  --gold:#d9a441;           /* harvest gold */
+  --sand:#f7f3ea;           /* warm paper */
+  --ink:#1c2320;
+  --muted:#6b7570;
+  --white:#ffffff;
+  --radius:18px;
+  --shadow:0 20px 50px rgba(11,77,58,.14);
+  --font-display:'Fraunces',serif;
+  --font-body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--ink);background:var(--sand);line-height:1.6}
+img{display:block;max-width:100%}
+a{text-decoration:none;color:inherit}
+.container{width:min(1200px,92%);margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:.5rem;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--red)}
+h2.section-title{font-family:var(--font-display);font-size:clamp(1.9rem,4vw,2.9rem);font-weight:600;line-height:1.15;margin:.6rem 0 1rem;color:var(--green-dark)}
+.section{padding:5.5rem 0}
+.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.9rem 1.7rem;border-radius:999px;font-weight:600;font-size:.95rem;transition:.25s;cursor:pointer;border:none}
+.btn-primary{background:var(--red);color:#fff;box-shadow:0 10px 24px rgba(229,51,63,.35)}
+.btn-primary:hover{transform:translateY(-2px);background:#c9202c}
+.btn-ghost{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-dark{background:var(--green);color:#fff}
+.btn-dark:hover{background:var(--green-dark);transform:translateY(-2px)}
+
+/* ---------- NAV ---------- */
+header{position:fixed;inset:0 0 auto 0;z-index:100;transition:.3s}
+header.scrolled{background:rgba(255,255,255,.94);backdrop-filter:blur(14px);box-shadow:0 4px 24px rgba(0,0,0,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:1.05rem 0}
+.logo{display:flex;align-items:center;gap:.7rem;font-family:var(--font-display);font-weight:700;font-size:1.25rem;color:#fff}
+header.scrolled .logo{color:var(--green-dark)}
+.logo-mark{width:38px;height:38px;border-radius:50%;background:var(--green);display:grid;place-items:center;position:relative;flex-shrink:0}
+.logo-mark::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--red)}
+.logo small{display:block;font-family:var(--font-body);font-size:.6rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.9);font-weight:500;font-size:.92rem;position:relative;padding:.3rem 0}
+header.scrolled .nav-links a{color:var(--ink)}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:2px;background:var(--red);transition:.25s}
+.nav-links a:hover::after{width:100%}
+.nav-cta{padding:.62rem 1.3rem;font-size:.85rem}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px}
+.hamburger span{width:24px;height:2.5px;background:#fff;border-radius:2px;transition:.3s}
+header.scrolled .hamburger span{background:var(--ink)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;
+  background:linear-gradient(rgba(6,42,32,.55),rgba(6,42,32,.35) 40%,rgba(6,42,32,.75)),
+  url('https://sc02.alicdn.com/kf/A6f5428ece5b84a93ac0889c0d197f109m.png') center/cover no-repeat}
+.hero-inner{padding:9rem 0 6rem}
+.hero .kicker{display:inline-flex;align-items:center;gap:.6rem;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);padding:.5rem 1.1rem;border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.06em}
+.hero .kicker .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.6rem,6.5vw,5rem);font-weight:600;line-height:1.06;margin:1.4rem 0 1.2rem;max-width:15ch}
+.hero h1 em{font-style:italic;color:var(--gold)}
+.hero p.lede{max-width:52ch;font-size:1.08rem;color:rgba(255,255,255,.88);margin-bottom:2.2rem}
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap}
+.hero-stats{display:flex;gap:2.8rem;margin-top:3.6rem;flex-wrap:wrap}
+.hero-stats .stat b{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--gold)}
+.hero-stats .stat span{display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+.scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.7);animation:bob 2.2s infinite}
+@keyframes bob{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,8px)}}
+
+/* ---------- QUICK LINKS ---------- */
+.quicklinks{margin-top:-4.2rem;position:relative;z-index:5}
+.ql-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.1rem}
+.ql-card{background:#fff;border-radius:var(--radius);padding:1.6rem 1.5rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.4rem;transition:.28s;border-top:4px solid transparent}
+.ql-card:hover{transform:translateY(-6px);border-top-color:var(--red)}
+.ql-card .ic{font-size:1.6rem}
+.ql-card h3{font-family:var(--font-display);font-size:1.15rem;color:var(--green-dark)}
+.ql-card p{font-size:.85rem;color:var(--muted)}
+.ql-card .go{margin-top:auto;font-size:.82rem;font-weight:700;color:var(--red)}
+</style>
+<style>
+/* ---------- DESTINATIONS ---------- */
+.dest-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap;margin-bottom:2.4rem}
+.dest-head p{max-width:46ch;color:var(--muted)}
+.dest-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:250px;gap:1.2rem}
+.dest-card{position:relative;border-radius:var(--radius);overflow:hidden;cursor:pointer}
+.dest-card.tall{grid-row:span 2}
+.dest-card img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.dest-card:hover img{transform:scale(1.07)}
+.dest-card .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(4,30,22,.85));transition:.3s}
+.dest-card .info{position:absolute;left:1.3rem;right:1.3rem;bottom:1.2rem;color:#fff}
+.dest-card .tag{display:inline-block;background:rgba(217,164,65,.92);color:#3a2a05;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .7rem;border-radius:999px;margin-bottom:.5rem}
+.dest-card h3{font-family:var(--font-display);font-size:1.35rem;font-weight:600}
+.dest-card p{font-size:.85rem;color:rgba(255,255,255,.82)}
+.dest-card .arrow{position:absolute;top:1.1rem;right:1.1rem;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);display:grid;place-items:center;color:#fff;font-size:1rem;transition:.3s;opacity:0}
+.dest-card:hover .arrow{opacity:1;background:var(--red)}
+
+/* ---------- SEASONS STRIP ---------- */
+.seasons{background:var(--green);color:#fff;position:relative;overflow:hidden}
+.seasons::before{content:"ঋতু";position:absolute;right:-2rem;top:-4rem;font-family:var(--font-display);font-size:22rem;color:rgba(255,255,255,.05);line-height:1}
+.seasons .section-title{color:#fff}
+.seasons .eyebrow{color:var(--gold)}
+.seasons .eyebrow::before{background:var(--gold)}
+.season-row{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:2.6rem}
+.season{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:1.4rem 1.1rem;transition:.3s;cursor:default}
+.season:hover{background:rgba(255,255,255,.15);transform:translateY(-5px)}
+.season .bn{font-family:var(--font-display);font-size:1.35rem;color:var(--gold)}
+.season b{display:block;font-size:.95rem;margin:.3rem 0 .2rem}
+.season span{font-size:.76rem;color:rgba(255,255,255,.72)}
+
+/* ---------- TOURS ---------- */
+.tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2.4rem}
+.tour-card{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.07);transition:.3s;display:flex;flex-direction:column}
+.tour-card:hover{transform:translateY(-7px);box-shadow:var(--shadow)}
+.tour-card .thumb{height:200px;overflow:hidden;position:relative}
+.tour-card .thumb img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.tour-card:hover .thumb img{transform:scale(1.06)}
+.tour-card .days{position:absolute;top:.9rem;left:.9rem;background:#fff;color:var(--green-dark);font-size:.72rem;font-weight:700;padding:.3rem .75rem;border-radius:999px}
+.tour-card .body{padding:1.4rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+.tour-card h3{font-family:var(--font-display);font-size:1.25rem;color:var(--green-dark)}
+.tour-card p{font-size:.88rem;color:var(--muted);flex:1}
+.tour-card .meta{display:flex;justify-content:space-between;align-items:center;padding-top:.8rem;border-top:1px dashed #e4ded0}
+.tour-card .meta .route{font-size:.78rem;color:var(--muted)}
+.tour-card .meta a{font-size:.84rem;font-weight:700;color:var(--red)}
+
+/* ---------- CULTURE ---------- */
+.culture{background:#fff}
+.culture-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:3.5rem;align-items:center}
+.culture-imgs{position:relative;height:520px}
+.culture-imgs img{position:absolute;border-radius:var(--radius);object-fit:cover;box-shadow:var(--shadow)}
+.culture-imgs .c1{width:68%;height:75%;top:0;left:0;z-index:2}
+.culture-imgs .c2{width:52%;height:55%;bottom:0;right:0;z-index:3;border:6px solid #fff}
+.culture-imgs .stamp{position:absolute;z-index:4;top:-1.2rem;right:8%;width:110px;height:110px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;text-align:center;font-family:var(--font-display);font-size:.78rem;line-height:1.25;padding:1rem;transform:rotate(8deg);box-shadow:0 12px 30px rgba(229,51,63,.4)}
+.culture-list{list-style:none;margin-top:1.6rem;display:grid;gap:1.1rem}
+.culture-list li{display:flex;gap:1rem;align-items:flex-start}
+.culture-list .n{flex-shrink:0;width:42px;height:42px;border-radius:12px;background:var(--sand);display:grid;place-items:center;font-family:var(--font-display);font-weight:700;color:var(--red)}
+.culture-list b{display:block;color:var(--green-dark)}
+.culture-list span{font-size:.88rem;color:var(--muted)}
+
+/* ---------- CREATOR ---------- */
+.creator{background:linear-gradient(135deg,var(--green-dark),var(--green));color:#fff;position:relative;overflow:hidden}
+.creator::after{content:"";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.25),transparent 70%);top:-120px;right:-80px}
+.creator-wrap{display:grid;grid-template-columns:auto 1fr;gap:3.2rem;align-items:center;position:relative;z-index:2}
+.creator-photo{position:relative;width:280px}
+.creator-photo img{width:280px;height:340px;object-fit:cover;object-position:center 20%;border-radius:22px;border:5px solid rgba(255,255,255,.25);box-shadow:0 25px 60px rgba(0,0,0,.35)}
+.creator-photo .badge{position:absolute;bottom:-1.1rem;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--gold);color:#3a2a05;font-weight:700;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase;padding:.55rem 1.3rem;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.creator .eyebrow{color:var(--gold)}
+.creator .eyebrow::before{background:var(--gold)}
+.creator h2{font-family:var(--font-display);font-size:clamp(1.8rem,3.5vw,2.6rem);margin:.6rem 0 1rem}
+.creator p{color:rgba(255,255,255,.85);max-width:58ch;margin-bottom:1rem}
+.creator .sig{font-family:var(--font-display);font-style:italic;font-size:1.3rem;color:var(--gold);margin-top:1.2rem}
+.creator .roles{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.4rem}
+.creator .roles span{border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:.35rem .95rem;font-size:.78rem}
+
+/* ---------- CTA ---------- */
+.cta{background:linear-gradient(rgba(6,42,32,.72),rgba(6,42,32,.72)),url('https://sc02.alicdn.com/kf/A56df628614fa41939f3d605d4ea20202C.png') center/cover fixed;color:#fff;text-align:center}
+.cta h2{font-family:var(--font-display);font-size:clamp(2rem,4.5vw,3.2rem);max-width:20ch;margin:0 auto 1rem}
+.cta h2 em{color:var(--gold)}
+.cta p{color:rgba(255,255,255,.85);max-width:50ch;margin:0 auto 2rem}
+
+/* ---------- FOOTER ---------- */
+footer{background:var(--green-dark);color:rgba(255,255,255,.8);padding:4rem 0 2rem}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.5rem;margin-bottom:3rem}
+.foot-grid h4{color:#fff;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;margin-bottom:1rem}
+.foot-grid ul{list-style:none;display:grid;gap:.55rem;font-size:.9rem}
+.foot-grid a:hover{color:var(--gold)}
+.foot-brand .logo{color:#fff;margin-bottom:1rem}
+.foot-brand p{font-size:.85rem;max-width:32ch;color:rgba(255,255,255,.6)}
+.foot-bottom{border-top:1px solid rgba(255,255,255,.12);padding-top:1.6rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.8rem;color:rgba(255,255,255,.55)}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:980px){
+  .ql-grid{grid-template-columns:repeat(2,1fr)}
+  .dest-grid{grid-template-columns:repeat(2,1fr)}
+  .season-row{grid-template-columns:repeat(3,1fr)}
+  .tour-grid{grid-template-columns:1fr 1fr}
+  .culture-wrap,.creator-wrap{grid-template-columns:1fr}
+  .culture-imgs{height:420px}
+  .creator-photo{margin:0 auto}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav-links,.nav .btn{display:none}
+  .hamburger{display:flex}
+  .nav-links.open{display:flex;position:fixed;inset:64px 0 auto 0;background:#fff;flex-direction:column;padding:1.5rem 6%;gap:1.1rem;box-shadow:0 20px 40px rgba(0,0,0,.15)}
+  .nav-links.open a{color:var(--ink)}
+  .ql-grid,.dest-grid,.tour-grid{grid-template-columns:1fr}
+  .dest-card.tall{grid-row:span 1}
+  .season-row{grid-template-columns:1fr 1fr}
+  .hero-stats{gap:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= NAVIGATION ================= -->
+<header id="header">
+  <div class="container nav">
+    <a href="#" class="logo">
+      <span class="logo-mark"></span>
+      <span>Visit<br><small>Bangladesh Tourism</small></span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#tours">Tours</a></li>
+      <li><a href="#culture">Culture</a></li>
+      <li><a href="#seasons">Seasons</a></li>
+      <li><a href="#creator">About the Creator</a></li>
+    </ul>
+    <a href="#tours" class="btn btn-primary nav-cta">Plan Your Trip</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="container hero-inner">
+    <span class="kicker"><span class="dot"></span> Official National Tourism Portal</span>
+    <h1>Six Seasons. 700 Rivers. <em>One Beautiful</em> Bangladesh.</h1>
+    <p class="lede">From the world's longest natural sea beach to the mangrove kingdom of the Royal Bengal Tiger — discover a delta that changes its face six times a year, and welcomes you in every one of them.</p>
+    <div class="hero-actions">
+      <a href="#destinations" class="btn btn-primary">Explore Destinations →</a>
+      <a href="#tours" class="btn btn-ghost">Browse Tours</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>120 km</b><span>Unbroken sea beach</span></div>
+      <div class="stat"><b>700+</b><span>Rivers &amp; channels</span></div>
+      <div class="stat"><b>6</b><span>Distinct seasons</span></div>
+      <div class="stat"><b>3</b><span>UNESCO sites</span></div>
+    </div>
+  </div>
+  <span class="scroll-hint">Scroll ↓</span>
+</section>
+
+<!-- ================= QUICK LINKS ================= -->
+<section class="quicklinks">
+  <div class="container ql-grid">
+    <a href="#destinations" class="ql-card"><span class="ic">🗺️</span><h3>Destinations</h3><p>Twelve iconic places, from coral islands to cloud valleys.</p><span class="go">Discover →</span></a>
+    <a href="#tours" class="ql-card"><span class="ic">🧭</span><h3>Tours &amp; Journeys</h3><p>Ready-made routes with everything arranged, start to finish.</p><span class="go">See routes →</span></a>
+    <a href="#culture" class="ql-card"><span class="ic">🎨</span><h3>Culture &amp; Heritage</h3><p>Rickshaw art, Jamdani looms, festivals and food.</p><span class="go">Dive in →</span></a>
+    <a href="#seasons" class="ql-card"><span class="ic">🌦️</span><h3>Six Seasons</h3><p>Plan by season — the country transforms every two months.</p><span class="go">When to go →</span></a>
+  </div>
+</section>
+
+<!-- ================= DESTINATIONS ================= -->
+<section class="section" id="destinations">
+  <div class="container">
+    <div class="dest-head">
+      <div>
+        <span class="eyebrow">Destinations</span>
+        <h2 class="section-title">Where will Bangladesh<br>take you first?</h2>
+      </div>
+      <p>Hover any card to look closer. Every destination links to a full guide with how to get there, where to stay, and what it costs.</p>
+    </div>
+    <div class="dest-grid">
+      <a class="dest-card tall" href="#">
+        <img src="https://sc02.alicdn.com/kf/A72fa9e7f16e945228de42931afc103b7a.png" alt="Cox's Bazar beach at sunset">
+        <span class="veil"></span><span class="arrow">→</span>
+        <div class="info"><span class="tag">Coast</span><h3>Cox's Bazar</h3><p>120 km of unbroken golden sand — the longest natural beach on Earth.</p></div>
+      </a>
+      <a class="dest-card" href="#">
+        <img src="https://sc02.alicdn.com/kf/A8456b1eaee304c5fbdb38244c83def1cc.png" alt="Sundarbans mangrove forest aerial">
+        <span class="veil"></span><span class="arrow">→</span>
+        <div class="info"><span class="tag">UNESCO · Wild</span><h3>The Sundarbans</h3><p>Mangrove, tiger, tide — the world's largest mangrove forest.</p></div>
+      </a>
+      <a class="dest-card" href="#">
+        <img src="https://sc02.alicdn.com/kf/A352a50c773b942eab33003d2f33274afg.png" alt="Sajek Valley above the clouds">
+        <span class="veil"></span><span class="arrow">→</span>
+        <div class="info"><span class="tag">Hills</span><h3>Sajek Valley</h3><p>Wake up above a sea of clouds in the Chittagong Hill Tracts.</p></div>
+      </a>
+      <a class="dest-card" href="#">
+        <img src="https://sc02.alicdn.com/kf/A5b67cda4b4cc476c8f0c588b6fa5d9f3r.png" alt="Srimangal tea gardens">
+        <span class="veil"></span><span class="arrow">→</span>
+        <div class="info"><span class="tag">Tea Country</span><h3>Srimangal</h3><p>150 rolling tea gardens and the famous seven-layer tea.</p></div>
+      </a>
+      <a class="dest-card" href="#">
+        <img src="https://sc02.alicdn.com/kf/A0edceeef0b394dfc948f528edf5ae1b62.png" alt="Ratargul swamp forest by boat">
+        <span class="veil"></span><span class="arrow">→</span>
+        <div class="info"><span class="tag">Monsoon Magic</span><h3>Ratargul</h3><p>Row a wooden boat through a flooded freshwater forest.</p></div>
+      </a>
+      <a class="dest-card" href="#">
+        <img src="https://sc02.alicdn.com/kf/A41c62b0a3b9344769bd51a127a4a60dbP.png" alt="Ahsan Manzil pink palace, Old Dhaka">
+        <span class="veil"></span><span class="arrow">→</span>
+        <div class="info"><span class="tag">Heritage</span><h3>Old Dhaka</h3><p>The Pink Palace, Mughal lanes and a river port that never stopped.</p></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SEASONS ================= -->
+<section class="section seasons" id="seasons">
+  <div class="container">
+    <span class="eyebrow">The Six Seasons</span>
+    <h2 class="section-title">One country, six personalities</h2>
+    <p style="max-width:56ch;color:rgba(255,255,255,.8)">Most countries get four seasons. Bangladesh counts six — and becomes a different destination in each. Pick your season, and we'll tell you where it shines brightest.</p>
+    <div class="season-row">
+      <div class="season"><div class="bn">গ্রীষ্ম</div><b>Summer</b><span>Apr–Jun · Mango &amp; jackfruit harvest</span></div>
+      <div class="season"><div class="bn">বর্ষা</div><b>Monsoon</b><span>Jun–Aug · Rivers double, forests flood</span></div>
+      <div class="season"><div class="bn">শরৎ</div><b>Autumn</b><span>Aug–Oct · White kash flowers, blue skies</span></div>
+      <div class="season"><div class="bn">হেমন্ত</div><b>Late Autumn</b><span>Oct–Dec · Golden paddy, harvest festivals</span></div>
+      <div class="season"><div class="bn">শীত</div><b>Winter</b><span>Dec–Feb · Dry, mild, migratory birds</span></div>
+      <div class="season"><div class="bn">বসন্ত</div><b>Spring</b><span>Feb–Apr · Flame trees &amp; festivals</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TOURS ================= -->
+<section class="section" id="tours">
+  <div class="container">
+    <span class="eyebrow">Tours &amp; Journeys</span>
+    <h2 class="section-title">Ready-made routes, start to finish</h2>
+    <div class="tour-grid">
+      <article class="tour-card">
+        <div class="thumb"><img src="https://sc02.alicdn.com/kf/A7832f62a8da04a038b29f970f2e646a8s.png" alt="Sundarbans boat safari"><span class="days">6 Days</span></div>
+        <div class="body">
+          <h3>Tiger, Tide &amp; Mangrove</h3>
+          <p>Khulna to Mongla, three nights on a forest boat, Kotka and Hiron Point — ending at the 15th-century mosque city of Bagerhat.</p>
+          <div class="meta"><span class="route">Khulna → Sundarbans → Bagerhat</span><a href="#">Itinerary →</a></div>
+        </div>
+      </article>
+      <article class="tour-card">
+        <div class="thumb"><img src="https://sc02.alicdn.com/kf/A957083d71861452981ebb2ed79c4304be.png" alt="Sajek Valley hills"><span class="days">8 Days</span></div>
+        <div class="body">
+          <h3>Above the Clouds</h3>
+          <p>Chattogram, Rangamati and Kaptai Lake, then Bandarban for Nilgiri, Boga Lake and the Nafakhum waterfall trek.</p>
+          <div class="meta"><span class="route">Chattogram → Rangamati → Bandarban</span><a href="#">Itinerary →</a></div>
+        </div>
+      </article>
+      <article class="tour-card">
+        <div class="thumb"><img src="https://sc02.alicdn.com/kf/Acaeeedaab3c24349993d8bceb89fa359G.png" alt="Sylhet tea gardens"><span class="days">5 Days</span></div>
+        <div class="body">
+          <h3>Tea, Swamp &amp; Wetland</h3>
+          <p>Srimangal gardens and Lawachara rainforest, Ratargul by rowing boat, then two nights on the water at Tanguar Haor.</p>
+          <div class="meta"><span class="route">Srimangal → Ratargul → Tanguar Haor</span><a href="#">Itinerary →</a></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CULTURE ================= -->
+<section class="section culture" id="culture">
+  <div class="container culture-wrap">
+    <div class="culture-imgs">
+      <img class="c1" src="https://sc02.alicdn.com/kf/A4d278e50298a4441b4a3f4c6e5996465k.png" alt="Ahsan Manzil heritage palace">
+      <img class="c2" src="https://sc02.alicdn.com/kf/A2df5e33b01e94e9ba5013c137c5febd2a.png" alt="Boating through Ratargul">
+      <span class="stamp">UNESCO<br>Living<br>Heritage</span>
+    </div>
+    <div>
+      <span class="eyebrow">Culture &amp; Heritage</span>
+      <h2 class="section-title">A civilisation written in water, cloth and colour</h2>
+      <p style="color:var(--muted)">Bangladesh's culture is not in museums — it is on the street, on the river, and on the loom. Three of its traditions sit on the UNESCO intangible heritage list.</p>
+      <ul class="culture-list">
+        <li><span class="n">01</span><div><b>Rickshaw Art</b><span>A million hand-painted canvases in Dhaka traffic — UNESCO-listed since 2023. Commission your own in Bangshal.</span></div></li>
+        <li><span class="n">02</span><div><b>Jamdani Weaving</b><span>Two weavers, one loom, six months for a single sari. The finest muslin tradition on Earth.</span></div></li>
+        <li><span class="n">03</span><div><b>Pohela Boishakh</b><span>Bengali New Year, 14 April — giant papier-mâché birds and suns parade through Dhaka.</span></div></li>
+        <li><span class="n">04</span><div><b>The Food Trail</b><span>Kacchi biryani in Old Dhaka, hilsa in mustard at Chandpur, mishti doi from Bogura.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CREATOR ================= -->
+<section class="section creator" id="creator">
+  <div class="container creator-wrap">
+    <div class="creator-photo">
+      <img src="https://sc04.alicdn.com/kf/S6cec6362e33a4ec58ee9a7590545ae19n.jpg" alt="Portrait of Mamun Khandaker, creator of this website">
+      <span class="badge">✦ Mamun Khandaker · Creator</span>
+    </div>
+    <div>
+      <span class="eyebrow">About the Creator</span>
+      <h2>Mamun Khandaker</h2>
+      <p style="font-family:var(--font-display);font-style:italic;color:var(--gold);font-size:1.05rem;margin:-.4rem 0 1rem">Designed &amp; built with love for Bangladesh</p>
+      <p>Hello! I'm Mamun Khandaker, the designer and developer behind this tourism portal. I created it to show the world what I see every day — a country of six seasons, seven hundred rivers, and some of the warmest people you will ever meet.</p>
+      <p>Every destination on this page is a place worth your time. If this site convinces even one traveller to come and see the delta for themselves, it has done its job.</p>
+      <div class="roles"><span>UI/UX Design</span><span>Creative Direction</span><span>Front-end Build</span><span>Brand Identity</span></div>
+      <p class="sig">— Mamun Khandaker · Made in Bangladesh, for Bangladesh 🇧🇩</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CTA ================= -->
+<section class="section cta">
+  <div class="container">
+    <h2>Come while it is still <em>yours to find</em></h2>
+    <p>Around a million foreign visitors a year, in a country of 170 million. You won't be queuing behind anyone.</p>
+    <a href="#destinations" class="btn btn-primary">Start Planning Your Journey →</a>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a href="#" class="logo"><span class="logo-mark"></span><span>Visit<br><small>Bangladesh Tourism</small></span></a>
+        <p>Visit Bangladesh — a concept national tourism portal celebrating the people, rivers and seasons of Bangladesh.</p>
+      </div>
+      <div><h4>Explore</h4><ul>
+        <li><a href="#destinations">Destinations</a></li>
+        <li><a href="#tours">Tours &amp; Journeys</a></li>
+        <li><a href="#culture">Culture &amp; Heritage</a></li>
+        <li><a href="#seasons">Six Seasons</a></li>
+      </ul></div>
+      <div><h4>Practical</h4><ul>
+        <li><a href="#">Visa &amp; Entry</a></li>
+        <li><a href="#">Getting Around</a></li>
+        <li><a href="#">Money &amp; Costs</a></li>
+        <li><a href="#">Travel Respectfully</a></li>
+      </ul></div>
+      <div><h4>Contact</h4><ul>
+        <li><a href="tel:999">National Emergency — 999</a></li>
+        <li><a href="tel:333">Tourist Information — 333</a></li>
+        <li><a href="https://tourismboard.gov.bd/" target="_blank" rel="noopener">Official BTB Website</a></li>
+        <li><a href="#creator">About the Creator</a></li>
+      </ul></div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Visit Bangladesh — designed &amp; built by Mamun Khandaker. Concept design for educational purposes. Not affiliated with the Bangladesh Tourism Board.</span>
+      <span>Dhaka, Bangladesh · 23.8103° N, 90.4125° E</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+const header=document.getElementById('header');
+window.addEventListener('scroll',()=>{header.classList.toggle('scrolled',window.scrollY>60)});
+document.getElementById('hamburger').addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.toggle('open');
+});
+document.querySelectorAll('#navLinks a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('open');
+}));
+</script>
+</body>
+</html>
